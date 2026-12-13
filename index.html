@@ -142,7 +142,7 @@ h1{font-size:clamp(34px,5.4vw,54px);line-height:1.12;margin:0 0 12px;color:var(-
 .report h2{font-size:clamp(26px,3.4vw,34px);color:var(--navy)}
 label.f input,label.f select,label.f textarea{background:var(--bg);border-radius:12px}
 .send{background:var(--navy);color:#fff;border-radius:14px}
-footer{color:var(--mute)}
+footer{color:var(--mute)}footer p{margin:0;max-width:90ch}
 footer a{color:var(--navy)}
 /* 요즘 제주 */
 .trip-top{border-top:0;background:var(--bg);color:#fff}
@@ -193,14 +193,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div class="car-track" id="cartrack">
 <header class="top" id="slide0" role="tabpanel" aria-labelledby="tab0"><div class="wrap">
   <h1>혼자 와도 눈치 안 보는 제주 식당</h1>
-  <p class="sub">사장님이 직접 "혼밥 가능"이라고 밝혔거나, 혼자 가서 잘 먹었다는 후기가 있는 곳만 모았어요. 핀을 누르면 그 동네만 보여요.</p>
+  <p class="sub">스레드, 인스타그램, X, 틱톡에서 사장님이 직접 "혼밥 가능"이라고 밝혔거나, 혼자 가서 잘 먹었다는 후기가 있는 곳만 모았어요. 핀을 누르면 그 동네만 보여요.</p>
   <div class="stats" id="stats"></div>
-  <button type="button" class="jump" id="tojump">요즘 뜨는 여행지 보기 →</button>
+  <a class="jump" id="tojump" href="https://www.threads.com/@soo.yaksa" target="_blank" rel="noopener">수약사에게 혼밥 식당 제보하기</a>
   <div class="fig"><svg id="map" viewBox="0 0 1000 620" role="img" aria-label="제주도 지도 위 동네별 혼밥 식당 수"></svg></div>
 </div></header>
 <section class="top trip-top" id="trip" role="tabpanel" aria-labelledby="tab1"><div class="wrap">
   <h2>요즘 제주, 여기가 많이 언급돼요</h2>
-  <p class="sub">스레드·인스타그램·틱톡·X·네이버 블로그에 올라온 제주 여행 글에서 장소 이름이 나온 글 수를 매일 세요. 광고·숙소 홍보로 보이는 글은 뺐어요. 핀을 누르면 그 장소 이야기로 가요.</p>
+  <p class="sub">스레드, 인스타그램, 틱톡, X, 네이버 블로그에 올라온 제주 여행 글에서 장소 이름이 나온 글 수를 매일 세요. 핀을 누르면 그 장소 이야기로 가요.</p>
   <div class="win" id="twin" role="group" aria-label="기간"></div>
   <div class="stats" id="tstats"></div>
   <div class="fig"><svg id="tmap" viewBox="0 0 1000 620" role="img" aria-label="제주도 지도 위 최근 많이 언급된 여행지 순위"></svg></div>
@@ -223,15 +223,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 <section class="band" id="triplist" hidden><div class="wrap">
   <div class="grid" id="tlist"></div>
-  <p class="mnum" id="tnote" style="margin-top:14px"></p>
+  
 </div></section>
-<section class="band report"><div class="wrap">
+<section class="band report" id="reportsec"><div class="wrap">
   <h2>혼밥 잘 되는 곳, 알려주세요</h2>
   <p class="sub" style="color:var(--mute)">혼자 가서 잘 먹은 곳이나 정보가 달라진 곳이 있으면 알려주세요. 사장님이 직접 알려주셔도 좋아요. 근거 글 링크가 있으면 같이 보내주세요.</p>
   <p id="report-link"></p>
 </div></section>
 
-<footer><div class="wrap">스레드·인스타그램 공개 글과 카카오맵 후기·네이버 블로그 후기(최근 1년)를 2026년 11월 21일에 모아 정리한 시안이에요. 핀은 카카오맵 좌표를 동네별로 묶은 위치예요. 최근 1년 후기에서 혼자 갔다가 거절당했다는 내용이 나온 곳은 뺐어요. 방문 전에 영업시간과 1인 주문 가능 여부를 한 번 더 확인하세요. 2인분부터만 받는다고 밝힌 곳과 광고 표시가 있는 게시물은 넣지 않았어요. 게시물 계정 이름은 일부만 보여드려요. 내 게시물을 지도에서 빼고 싶으시면 스레드 <a href="https://www.threads.com/@soo.yaksa" target="_blank" rel="noopener">@soo.yaksa</a>로 알려주세요. 바로 내려드릴게요.</div></footer>
+<footer><div class="wrap">
+<p id="foot-food">스레드·인스타그램·X·틱톡 공개 글과 카카오맵 후기, 네이버 블로그 후기(최근 1년)를 모아 매일 새벽 업데이트해요. 핀은 카카오맵 좌표를 동네별로 묶은 위치예요. 최근 1년 후기에서 혼자 갔다가 거절당했다는 내용이 나온 곳은 뺐어요. 방문 전에 영업시간과 1인 주문 가능 여부를 한 번 더 확인하세요. 2인분부터만 받는다고 밝힌 곳과 광고 표시가 있는 게시물은 넣지 않았어요. 게시물 계정 이름은 일부만 보여드려요. 내 게시물을 지도에서 빼고 싶으시면 스레드 <a href="https://www.threads.com/@soo.yaksa" target="_blank" rel="noopener">@soo.yaksa</a>로 알려주세요. 바로 내려드릴게요.</p>
+<p id="foot-trip" hidden>이 순위는 이렇게 모았어요. 매일 새벽 스레드, 인스타그램, 틱톡, X에서 제주 여행 글을 검색하고, 카카오맵 장소 페이지에 연결된 네이버 블로그 후기를 모아요. 그중 제주 관광지 40곳의 이름이 나온 글을 날짜별로 세고, 고른 기간(최근 10일, 20일, 30일)의 글 수를 더해 순위를 매겨요. 광고·협찬·숙소 홍보로 보이는 글과 X의 스팸 글은 빼고, 한 글에 여러 장소가 나오면 장소마다 한 번씩 셌어요. 스레드는 검색에 최근 글이 많이 잡혀 최근 날짜 비중이 크고, 인스타그램은 인기 게시물 위주라 글 수가 적게 잡혀요. 좋다는 글인지 아쉽다는 글인지는 구분하지 않으니 순위는 참고용으로 봐주세요.</p>
+</div></footer>
 
 <script>
 {
@@ -404,7 +407,8 @@ function renderTripList(){
     <div class="row"><span class="rank">${r+1}</span><div><h3 class="name">${esc(t.n)}</h3><div class="where">${esc(t.w)}</div></div></div>
     <div class="mbar" aria-hidden="true"><i style="width:${Math.round(t.c/max*100)}%"></i></div><div class="mnum">언급된 글 ${t.c}개 (${esc(by)})</div>
     ${t.say?`<p class="say">${esc(t.say)}</p>`:""}
-    <div class="links"><a href="https://map.kakao.com/?q=${q}" target="_blank" rel="noopener">카카오맵</a><a href="https://www.threads.com/search?q=${q}&serp_type=default&filter=recent" target="_blank" rel="noopener">스레드에서 요즘 글 보기</a></div>
+    ${(()=>{const L=((TD.links||{})[t.i]||[]).slice(0,4);return L.length?`<ul class="srcs">${L.map(e=>`<li><a href="${esc(e.u)}" target="_blank" rel="noopener">${e.h?`@${esc(e.h.slice(0,2))}<span class="blur">${esc(e.h.slice(2))}</span>`:"게시물"}</a> <span class="date">${SRC[e.s]||e.s} ${e.d.slice(5).replace("-","/")}</span></li>`).join("")}</ul>`:"";})()}
+    <div class="links"><a href="https://map.kakao.com/?q=${q}" target="_blank" rel="noopener">카카오맵</a></div>
   </article>`;}).join(""):`<div class="empty">이 기간에 모인 글이 아직 없어요.</div>`;
 }
 function renderTrip(){
@@ -413,7 +417,7 @@ function renderTrip(){
   $("twin").onclick=e=>{const b=e.target.closest("button");if(!b)return;twin=+b.dataset.n;renderTrip();};
   const sum=Object.values(k.tot).reduce((a,b)=>a+b,0);const by=Object.entries(k.tot).map(([s,c])=>`${SRC[s]||s} ${c.toLocaleString()}`).join(", ");
   $("tstats").innerHTML=`<span>${k.from.slice(5).replace("-","/")}~${k.to.slice(5).replace("-","/")}</span><span>분석한 글 <b>${sum.toLocaleString()}</b>개</span><span>${esc(by)}</span><span>마지막 업데이트 <b>${TD.updated.slice(5).replace("-","/")}</b></span>`;
-  $("tnote").textContent=TD.note||"";
+  
   drawTrip(); renderTripList();
 }
 fetch("/data/trip.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{TD=d;renderTrip();}).catch(()=>{$("tlist").innerHTML=`<div class="empty">여행지 자료를 불러오지 못했어요. 잠시 뒤 다시 열어주세요.</div>`;});
@@ -421,12 +425,12 @@ fetch("/data/trip.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then
 render();drawTrip();
 
 {
-const track=$("cartrack"),car=$("car"),bar=$("carbar"),tabs=[$("tab0"),$("tab1")];let cur=0,auto=!matchMedia("(prefers-reduced-motion: reduce)").matches,t0=Date.now();const DUR=8000;
-function sync(){tabs.forEach((b,i)=>b.setAttribute("aria-selected",i===cur));$("foodlist").hidden=cur!==0;$("triplist").hidden=cur!==1;}
+const track=$("cartrack"),car=$("car"),bar=$("carbar"),tabs=[$("tab0"),$("tab1")];let cur=0,auto=!matchMedia("(prefers-reduced-motion: reduce)").matches,t0=Date.now();const DUR=5000;
+function sync(){tabs.forEach((b,i)=>b.setAttribute("aria-selected",i===cur));$("foodlist").hidden=cur!==0;$("triplist").hidden=cur!==1;$("reportsec").hidden=cur!==0;$("foot-food").hidden=cur!==0;$("foot-trip").hidden=cur!==1;}
 function go(i,smooth=true){cur=i;track.scrollTo({left:i*track.clientWidth,behavior:smooth?"smooth":"auto"});sync();t0=Date.now();}
 function stop(){if(!auto)return;auto=false;car.classList.add("still");}
 tabs.forEach((b,i)=>b.onclick=()=>{stop();go(i);});
-$("tojump").onclick=()=>{stop();go(1);};
+
 let st;track.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur){cur=i;sync();t0=Date.now();}},80);},{passive:true});
 ["pointerdown","wheel","touchstart","keydown"].forEach(e=>car.addEventListener(e,stop,{passive:true}));
 addEventListener("scroll",()=>{if(scrollY>120)stop();},{passive:true});
