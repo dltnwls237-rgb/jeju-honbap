@@ -159,20 +159,55 @@ footer a{color:var(--navy)}
 .tcard.on{outline:3px solid var(--yel)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 @media(max-width:600px){.top>.wrap{border-radius:22px}.card{padding:16px}}
+
+/* 회전목마 */
+.car{padding-top:clamp(12px,2vw,22px)}
+.car-tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:0 max(4vw,12px) 10px;max-width:1240px;margin:0 auto}
+.car-tabs button{font:inherit;font-size:16px;font-weight:700;letter-spacing:-0.02em;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.car-tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.car-bar{flex:0 0 64px;height:4px;border-radius:9px;background:#E9E0CE;overflow:hidden;margin-left:6px}
+.car-bar i{display:block;height:100%;width:0;background:var(--navy)}
+.car.still .car-bar{display:none}
+.car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:flex-start;overscroll-behavior-x:contain}
+.car-track::-webkit-scrollbar{display:none}
+.car-track>.top{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding-top:0;box-sizing:border-box}
+.jump{border:0;cursor:pointer;font-family:inherit}
+
+@media(min-width:960px){
+.car-track>.top>.wrap{display:grid;grid-template-columns:minmax(300px,0.9fr) 1.5fr;column-gap:clamp(24px,3vw,44px);align-content:start;padding-bottom:clamp(24px,3vw,40px)}
+.car-track>.top>.wrap>*{grid-column:1}
+.car-track>.top>.wrap>.fig{grid-column:2;grid-row:1/span 8;border-radius:20px;align-self:start}
+.car-track>.top h1{font-size:clamp(34px,3.6vw,48px)}
+}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<header class="top"><div class="wrap">
+<div class="car" id="car">
+<div class="car-tabs" role="tablist" aria-label="보기 선택">
+  <button type="button" role="tab" id="tab0" aria-controls="slide0" aria-selected="true">혼밥 식당 지도</button>
+  <button type="button" role="tab" id="tab1" aria-controls="trip" aria-selected="false">요즘 뜨는 여행지</button>
+  <span class="car-bar" aria-hidden="true"><i id="carbar"></i></span>
+</div>
+<div class="car-track" id="cartrack">
+<header class="top" id="slide0" role="tabpanel" aria-labelledby="tab0"><div class="wrap">
   <h1>혼자 와도 눈치 안 보는 제주 식당</h1>
   <p class="sub">사장님이 직접 "혼밥 가능"이라고 밝혔거나, 혼자 가서 잘 먹었다는 후기가 있는 곳만 모았어요. 핀을 누르면 그 동네만 보여요.</p>
   <div class="stats" id="stats"></div>
-  <a class="jump" href="#trip">요즘 많이 언급되는 제주 여행지 보기 ↓</a>
+  <button type="button" class="jump" id="tojump">요즘 뜨는 여행지 보기 →</button>
   <div class="fig"><svg id="map" viewBox="0 0 1000 620" role="img" aria-label="제주도 지도 위 동네별 혼밥 식당 수"></svg></div>
 </div></header>
+<section class="top trip-top" id="trip" role="tabpanel" aria-labelledby="tab1"><div class="wrap">
+  <h2>요즘 제주, 여기가 많이 언급돼요</h2>
+  <p class="sub">스레드·인스타그램·틱톡·X·네이버 블로그에 올라온 제주 여행 글에서 장소 이름이 나온 글 수를 매일 세요. 광고·숙소 홍보로 보이는 글은 뺐어요. 핀을 누르면 그 장소 이야기로 가요.</p>
+  <div class="win" id="twin" role="group" aria-label="기간"></div>
+  <div class="stats" id="tstats"></div>
+  <div class="fig"><svg id="tmap" viewBox="0 0 1000 620" role="img" aria-label="제주도 지도 위 최근 많이 언급된 여행지 순위"></svg></div>
+</div></section>
+</div></div>
 
-<main class="band"><div class="wrap">
+<main class="band" id="foodlist"><div class="wrap">
   <div class="bar">
     <input type="search" id="q" placeholder="식당 이름이나 메뉴로 찾기 (예: 갈치, 흑돼지)" aria-label="검색">
     <label class="tog"><input type="checkbox" id="ownerOnly"> 사장님이 직접 밝힌 곳만</label>
@@ -185,14 +220,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 </div></main>
 
 
-<section class="top trip-top" id="trip"><div class="wrap">
-  <h2>요즘 제주, 여기가 많이 언급돼요</h2>
-  <p class="sub">스레드·인스타그램·틱톡·X·네이버 블로그에 올라온 제주 여행 글에서 장소 이름이 나온 글 수를 매일 세요. 광고·숙소 홍보로 보이는 글은 뺐어요. 핀을 누르면 그 장소 이야기로 가요.</p>
-  <div class="win" id="twin" role="group" aria-label="기간"></div>
-  <div class="stats" id="tstats"></div>
-  <div class="fig"><svg id="tmap" viewBox="0 0 1000 620" role="img" aria-label="제주도 지도 위 최근 많이 언급된 여행지 순위"></svg></div>
-</div></section>
-<section class="band"><div class="wrap">
+
+<section class="band" id="triplist" hidden><div class="wrap">
   <div class="grid" id="tlist"></div>
   <p class="mnum" id="tnote" style="margin-top:14px"></p>
 </div></section>
@@ -390,6 +419,24 @@ function renderTrip(){
 fetch("/data/trip.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{TD=d;renderTrip();}).catch(()=>{$("tlist").innerHTML=`<div class="empty">여행지 자료를 불러오지 못했어요. 잠시 뒤 다시 열어주세요.</div>`;});
 
 render();drawTrip();
+
+{
+const track=$("cartrack"),car=$("car"),bar=$("carbar"),tabs=[$("tab0"),$("tab1")];let cur=0,auto=!matchMedia("(prefers-reduced-motion: reduce)").matches,t0=Date.now();const DUR=8000;
+function sync(){tabs.forEach((b,i)=>b.setAttribute("aria-selected",i===cur));$("foodlist").hidden=cur!==0;$("triplist").hidden=cur!==1;}
+function go(i,smooth=true){cur=i;track.scrollTo({left:i*track.clientWidth,behavior:smooth?"smooth":"auto"});sync();t0=Date.now();}
+function stop(){if(!auto)return;auto=false;car.classList.add("still");}
+tabs.forEach((b,i)=>b.onclick=()=>{stop();go(i);});
+$("tojump").onclick=()=>{stop();go(1);};
+let st;track.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur){cur=i;sync();t0=Date.now();}},80);},{passive:true});
+["pointerdown","wheel","touchstart","keydown"].forEach(e=>car.addEventListener(e,stop,{passive:true}));
+addEventListener("scroll",()=>{if(scrollY>120)stop();},{passive:true});
+tabs[0].parentElement.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const i=(cur+1)%2;go(i);tabs[i].focus();}});
+if(location.hash==="#trip"){stop();go(1,false);}
+if(!auto)car.classList.add("still");
+(function tick(){if(auto){if(document.hidden){t0=Date.now();}else{const p=(Date.now()-t0)/DUR;bar.style.width=Math.min(p,1)*100+"%";if(p>=1)go((cur+1)%2);}}requestAnimationFrame(tick);})();
+addEventListener("resize",()=>track.scrollTo({left:cur*track.clientWidth}));
+sync();
+}
 let rw=0;const ro=new ResizeObserver(()=>{const w=$("map").clientWidth<600;if(w!==rw){rw=w;drawMap();drawTrip();}});ro.observe($("map"));
 
 const REPORT_URL="https://www.threads.com/@soo.yaksa";
