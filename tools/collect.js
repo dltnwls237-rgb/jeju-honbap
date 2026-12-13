@@ -4,20 +4,20 @@
    결과: {posts:[{id,t,x}], ...}. 집계는 JT.count(posts, places) 로 한다 (places = data/trip.json 의 places). */
 window.JT = (() => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const AD = /광고|협찬|원고료|체험단|소정의|숙소\s?(예약|문의)|펜션|풀빌라|렌트카|렌터카|객실|예약\s?문의|DM\s?주세요|할인\s?이벤트|오픈\s?이벤트|스냅\s?(촬영|예약)/;
+  const AD = /조건|ㅈㄱ|오프\s|라인\s?[A-Za-z0-9]|광고|협찬|원고료|체험단|소정의|숙소\s?(예약|문의)|펜션|풀빌라|렌트카|렌터카|객실|예약\s?문의|DM\s?주세요|할인\s?이벤트|오픈\s?이벤트|스냅\s?(촬영|예약)/;
   const grabbers = {
     threads: () => [...document.querySelectorAll('[data-pressable-container]')].map(c => {
       const a = c.querySelector('a[href*="/post/"]'); const tm = c.querySelector('time');
-      return a && { id: a.getAttribute('href').split('?')[0], t: tm?.getAttribute('datetime') || '', x: c.innerText.replace(/\s+/g, ' ').slice(0, 900) };
+      return a && { id: a.getAttribute('href').split('?')[0], u: 'https://www.threads.com' + a.getAttribute('href').split('?')[0], h: (a.getAttribute('href').match(/@([^/]+)/) || [])[1] || '', t: tm?.getAttribute('datetime') || '', x: c.innerText.replace(/\s+/g, ' ').slice(0, 900) };
     }).filter(Boolean),
     x: () => [...document.querySelectorAll('article[data-testid="tweet"]')].map(c => {
       const a = c.querySelector('a[href*="/status/"]'); const tm = c.querySelector('time');
-      return a && { id: a.getAttribute('href').split('?')[0].split('/analytics')[0], t: tm?.getAttribute('datetime') || '', x: (c.querySelector('[data-testid="tweetText"]')?.innerText || c.innerText).replace(/\s+/g, ' ').slice(0, 900) };
+      return a && { id: a.getAttribute('href').split('?')[0].split('/analytics')[0], u: 'https://x.com' + a.getAttribute('href').split('?')[0].split('/analytics')[0], h: a.getAttribute('href').split('/')[1] || '', t: tm?.getAttribute('datetime') || '', x: (c.querySelector('[data-testid="tweetText"]')?.innerText || c.innerText).replace(/\s+/g, ' ').slice(0, 900) };
     }).filter(Boolean),
     tiktok: () => [...document.querySelectorAll('a[href*="/video/"]')].map(a => {
       const id = (a.href.match(/\/video\/(\d+)/) || [])[1]; if (!id) return null;
       const sec = Number(BigInt(id) >> 32n); let box = a; for (let k = 0; k < 4 && box.parentElement; k++) box = box.parentElement;
-      return { id: 'tt' + id, t: new Date(sec * 1000).toISOString(), x: (box.innerText || '').replace(/\s+/g, ' ').slice(0, 600) };
+      return { id: 'tt' + id, u: a.href.split('?')[0], h: (a.href.match(/@([^/]+)/) || [])[1] || '', t: new Date(sec * 1000).toISOString(), x: (box.innerText || '').replace(/\s+/g, ' ').slice(0, 600) };
     }).filter(Boolean),
   };
   async function scroll(site, { hours = 36, max = 1500, wait = 1100 } = {}) {
@@ -46,21 +46,21 @@ window.JT = (() => {
         const m = t.match(/<meta property="og:description" content="([^"]*)"/); if (!m) continue;
         ta.innerHTML = m[1]; const d = ta.value; const dm = d.match(/ - [^-]+ - ([A-Z][a-z]+ \d{1,2}, \d{4}):/);
         if (!dm) continue; const day = Date.parse(dm[1] + ' 12:00 GMT+0900'); if (day < cut - 12 * 3600e3) continue;
-        out.push({ id: 'ig' + c, t: new Date(day).toISOString(), x: d.slice(0, 900) });
+        out.push({ id: 'ig' + c, u: 'https://www.instagram.com/p/' + c + '/', h: (d.match(/comments? - ([^ ]+) - /) || [])[1] || '', t: new Date(day).toISOString(), x: d.slice(0, 900) });
       } catch (e) {}
       await sleep(400);
     }
     return out;
   }
-  function count(posts, places) {
-    // 반환: {day: {placeIndex: n}}, tot: {day: [수집, 광고제외]}
-    const out = {}, tot = {};
-    posts.forEach(p => {
+  function count(posts, places, src) {
+    // 반환: out {day: {placeIndex: n}}, tot {day: [수집, 광고제외]}, links {placeIndex: [{s,u,h,d}] 최신순}
+    const out = {}, tot = {}, links = {};
+    [...posts].sort((a, b) => String(b.t).localeCompare(String(a.t))).forEach(p => {
       const t = Date.parse(p.t); if (!t) return; const day = new Date(t + 9 * 3600e3).toISOString().slice(0, 10);
       tot[day] = tot[day] || [0, 0]; tot[day][0]++; if (AD.test(p.x)) return; tot[day][1]++;
-      places.forEach((pl, i) => { if (new RegExp(pl.re).test(p.x)) { out[day] = out[day] || {}; out[day][i] = (out[day][i] || 0) + 1; } });
+      places.forEach((pl, i) => { if (new RegExp(pl.re).test(p.x)) { out[day] = out[day] || {}; out[day][i] = (out[day][i] || 0) + 1; (links[i] = links[i] || []).push({ s: src, u: p.u, h: p.h, d: day }); } });
     });
-    return { out, tot };
+    return { out, tot, links };
   }
   return { scroll, insta, count, AD };
 })();
