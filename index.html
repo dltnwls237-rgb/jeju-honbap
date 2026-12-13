@@ -200,7 +200,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 </div></header>
 <section class="top trip-top" id="trip" role="tabpanel" aria-labelledby="tab1"><div class="wrap">
   <h2>요즘 제주, 여기가 많이 언급돼요</h2>
-  <p class="sub">스레드, 인스타그램, 틱톡, X, 네이버 블로그에 올라온 제주 여행 글에서 장소 이름이 나온 글 수를 매일 세요. 핀을 누르면 그 장소 이야기로 가요.</p>
+  <p class="sub">스레드, 인스타그램, 틱톡, X, 네이버 블로그에 올라온 제주 여행 글에서 장소 이름이 나온 글 수를 매일 세요. 핀을 누르면 그 장소만 아래에 보여요.</p>
   <div class="win" id="twin" role="group" aria-label="기간"></div>
   <div class="stats" id="tstats"></div>
   <div class="fig"><svg id="tmap" viewBox="0 0 1000 620" role="img" aria-label="제주도 지도 위 최근 많이 언급된 여행지 순위"></svg></div>
@@ -222,6 +222,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 
 <section class="band" id="triplist" hidden><div class="wrap">
+  <p class="count" id="tcount"></p>
   <div class="grid" id="tlist"></div>
   
 </div></section>
@@ -243,15 +244,15 @@ const D=[
  {n:"생이소리",a:"",m:"제주 향토음식 정식",c:"한식",s:[{t:"owner",h:"saengisori.jeju",u:"@saengisori.jeju/post/Df2babMErCQ",d:"2026-11-18",x:"정식 메뉴 대부분 1인 주문 가능, 아침부터 점심까지 브레이크 없이 연중무휴라고 밝힘"}]},
  {n:"단소 제주오라점",a:"ora",m:"한식 밥집, 옥돔구이",c:"한식",s:[{t:"owner",h:"danso_team",u:"@danso_team/post/DYS7dJZE-me",d:"2026-05-14",x:"공항 근처, 반려견 동반 혼밥도 된다고 직접 소개"},{t:"list",h:"jejuinfluenza",u:"@jejuinfluenza/post/DacMqe7D8sp",d:"2026-07-06",x:"1인 혼밥 가능 맛집 리스트에 한정식으로 포함"}]},
  {n:"보배쌤 보리김치와 간장게장",a:"aewol",loc:"애월 하귀12길 4",m:"돌솥밥, 생선구이, 간장게장",c:"생선·해산물",s:[{t:"owner",h:"bobaessam_jeju",u:"@bobaessam_jeju/post/Dexeb6IE73U",d:"2026-10-22",x:"혼밥 환영, 아기 의자와 반려동물 동반 가능이라고 안내"}]},
- {n:"푸카푸카",a:"tapdong",m:"스프카레",c:"양식·기타",s:[{t:"owner",h:"pookapooka_jeju",u:"@pookapooka_jeju/post/Ddp4D5ykWS9",d:"2026-09-24",x:"혼밥용 바 자리와 휴대폰 거치대를 준비해 뒀다고 소개"},{t:"list",h:"jejuinfluenza",u:"@jejuinfluenza/post/DacMqe7D8sp",d:"2026-07-06",x:"닭다리·소시지 스프카레로 리스트에 포함"}]},
- {n:"오로섬",a:"",m:"혼밥 세트, 혼술 세트",c:"양식·기타",s:[{t:"owner",h:"orodo1004",u:"@orodo1004/post/DdttlWeCfxi",d:"2026-09-25",x:"혼밥·혼술 전문이라고 직접 밝힘"},{t:"review",h:"jeju_incafe_today",u:"@jeju_incafe_today/post/De-taESkmaL",d:"2026-10-27",x:"1인 세트가 있다고 추천"}]},
- {n:"문쏘",a:"hallim",loc:"협재 부근",m:"목살 수비드 돈가스, 고기국수, 흑돼지덮밥, 치킨난반",c:"양식·기타",s:[{t:"owner",h:"dodream21c",u:"@dodream21c/post/DdplofwEtNL",d:"2026-09-24",x:"혼밥 테이블이 4개 있다고 소개"}]},
+ {n:"푸카푸카",a:"tapdong",m:"스프카레",c:"일식",s:[{t:"owner",h:"pookapooka_jeju",u:"@pookapooka_jeju/post/Ddp4D5ykWS9",d:"2026-09-24",x:"혼밥용 바 자리와 휴대폰 거치대를 준비해 뒀다고 소개"},{t:"list",h:"jejuinfluenza",u:"@jejuinfluenza/post/DacMqe7D8sp",d:"2026-07-06",x:"닭다리·소시지 스프카레로 리스트에 포함"}]},
+ {n:"오로섬",a:"",m:"회 혼밥 세트, 혼술 세트",c:"생선·해산물",s:[{t:"owner",h:"orodo1004",u:"@orodo1004/post/DdttlWeCfxi",d:"2026-09-25",x:"혼밥·혼술 전문이라고 직접 밝힘"},{t:"review",h:"jeju_incafe_today",u:"@jeju_incafe_today/post/De-taESkmaL",d:"2026-10-27",x:"1인 세트가 있다고 추천"}]},
+ {n:"문쏘",a:"hallim",loc:"협재 부근",m:"목살 수비드 돈가스, 고기국수, 흑돼지덮밥, 치킨난반",c:"일식",s:[{t:"owner",h:"dodream21c",u:"@dodream21c/post/DdplofwEtNL",d:"2026-09-24",x:"혼밥 테이블이 4개 있다고 소개"}]},
  {n:"월드컵흑돼지",a:"worldcup",m:"흑돼지 1인분",c:"흑돼지·고기",s:[{t:"owner",h:"worldcup_blackpig",u:"@worldcup_blackpig/post/DdpgtaiEnNn",d:"2026-09-24",x:"흑돼지 1인분 주문이 되고 혼자 와도 눈치 볼 필요 없다고 직접 답글"}]},
  {n:"성심조림",a:"",m:"조림 1인 15,000원",c:"생선·해산물",s:[{t:"owner",h:"sungsimjorim",u:"@sungsimjorim/post/Dfg-J-nEilK",d:"2026-11-09",x:"1인 4조각부터 인원수대로 주문, 성수기에도 양을 줄이지 않는다고 밝힘"}]},
  {n:"함덕골목",a:"hamdeok",loc:"함덕 본점, 오라점",m:"해장국, 내장탕",c:"국물·해장국",s:[{t:"review",h:"attractivehj",u:"@attractivehj/post/DfGOLj-k68U",d:"2026-10-30",x:"혼자 오는 손님이 아주 많다고 추천, 공항에선 오라점이 가까움"},{t:"list",h:"the_extra_ordinary_pt",u:"@the_extra_ordinary_pt/post/Dcx-6l_kxq7",d:"2026-09-02",x:"혼자 여행한 사람의 맛집 목록에 포함"},{t:"list",h:"jejuinfluenza",u:"@jejuinfluenza/post/DacMqe7D8sp",d:"2026-07-06",x:"1인 혼밥 가능 리스트에 포함"}]},
  {n:"뚱보아저씨",a:"",m:"갈치정식 1인 12,000원",c:"생선·해산물",s:[{t:"review",h:"moon.ji99",u:"@moon.ji99/post/DZHtJ9piE9c",d:"2026-06-03",x:"성게미역국·갈치구이·고등어조림 정식을 혼자 먹었다는 후기"}]},
  {n:"뻘떡낙지",a:"",loc:"제주시",m:"낙지볶음 1인분",c:"생선·해산물",s:[{t:"review",h:"lsd1004_forever_plan",u:"@lsd1004_forever_plan/post/DPW3POfjymF",d:"2025-10-04",x:"보기 드물게 낙지볶음을 1인분으로 해주고 기본 반찬이 좋다는 단골 후기"}]},
- {n:"홍콩미각",a:"ido",m:"중식 정식 (약 1만 원)",c:"양식·기타",s:[{t:"review",h:"lsd1004_forever_plan",u:"@lsd1004_forever_plan/post/DVOBycEkY_y",d:"2026-02-26",x:"정식 메뉴로 혼밥 가능, 요리가 바로바로 뜨겁게 나온다는 후기"}]},
+ {n:"홍콩미각",a:"ido",m:"중식 정식 (약 1만 원)",c:"중식",s:[{t:"review",h:"lsd1004_forever_plan",u:"@lsd1004_forever_plan/post/DVOBycEkY_y",d:"2026-02-26",x:"정식 메뉴로 혼밥 가능, 요리가 바로바로 뜨겁게 나온다는 후기"}]},
  {n:"마씸",a:"seongsan",m:"점심특선",c:"한식",s:[{t:"review",h:"qmhy_",u:"@qmhy_/post/DdqegOPFMCq",d:"2026-09-24",x:"점심특선으로 혼밥하기 좋다고 강력 추천"}]},
  {n:"돔베와고등어",a:"airport",loc:"제주공항 옆",m:"돔베고기, 고등어조림, 톳돌솥밥 한상",c:"흑돼지·고기",s:[{t:"review",h:"healing_healing_",u:"@healing_healing_/post/DdqgKs7mIm2",d:"2026-09-24",x:"여행 처음이나 마지막에 들르기 좋고 혼밥 가능하다는 추천"}]},
  {n:"비바리 순댓국",a:"",m:"순댓국",c:"국물·해장국",s:[{t:"review",h:"jeju.namyi",u:"@jeju.namyi/post/DdrN84pEvtn",d:"2026-09-25",x:"혼밥 가능하다는 추천 답글"}]},
@@ -263,10 +264,10 @@ const D=[
  {n:"유리네식당",a:"ora",loc:"제주시 연북로 146",m:"성게미역국, 몸국, 고사리육개장, 전복뚝배기, 물회",c:"국물·해장국",s:[{t:"owner",h:"jeju_yurine_official",u:"https://www.instagram.com/p/DTG_w4Kk8m3/",d:"2026-01-04",x:"혼밥 대환영, 1인 메뉴를 여러 가지 준비해 뒀다고 직접 안내 (연중무휴)"}]},
  {n:"단소 서귀포점",a:"seogwipo",m:"집밥 비빔밥 11,000원, 흑돼지 제육 한상",c:"한식",s:[{t:"owner",h:"danso_seogwipo",u:"https://www.instagram.com/p/DfypXtnTzsm/",d:"2026-11-15",x:"혼밥 언제든 환영, 오전 10시~오후 8시 브레이크 없이 운영한다고 안내"},{t:"owner",h:"danso_seogwipo",u:"https://www.instagram.com/p/DcALgBUTaJW/",d:"2026-08-13",x:"눈치 보지 말고 편하게 오라고 혼밥 환영 글을 올림"}]},
  {n:"협재솥",a:"hallim",m:"흑돼지 솥밥, 갈치 솥밥 1인 정식",c:"생선·해산물",s:[{t:"owner",h:"jeju_hjsot",u:"https://www.instagram.com/p/CqnTCqrLH8p/",d:"2023-04-04",x:"1인 정식으로 나와 혼밥 식당으로도 추천한다는 후기를 가게 계정이 직접 소개"}]},
- {n:"소길역",a:"sogil",m:"스키야키, 카레, 돼지덮밥",c:"양식·기타",s:[{t:"owner",h:"sogilyeuk",u:"https://www.instagram.com/p/Dfq7Snbp3ZU/",d:"2026-11-12",x:"가게 계정이 게시물마다 제주 혼밥 맛집으로 소개"}]},
+ {n:"소길역",a:"sogil",m:"스키야키, 카레, 돼지덮밥",c:"일식",s:[{t:"owner",h:"sogilyeuk",u:"https://www.instagram.com/p/Dfq7Snbp3ZU/",d:"2026-11-12",x:"가게 계정이 게시물마다 제주 혼밥 맛집으로 소개"}]},
  {n:"단백",a:"seongsan",m:"흑돼지 목살 1인 25,000원",c:"흑돼지·고기",s:[{t:"review",h:"mukdduru_matdduru",u:"https://www.instagram.com/p/DCngaKJSj50/",d:"2024-11-20",x:"좌석이 모두 바(다찌) 자리인 혼고기 성지, 1인분 주문 가능"},{t:"list",h:"mr_mentions",u:"https://www.instagram.com/p/CwXJw2yP4dk/",d:"2023-08-25",x:"혼자 여행할 때 부담 없는 식당 목록에 포함"}]},
  {n:"함덕회춘",a:"hamdeok",loc:"조천읍 신북로 489",m:"9첩 반상 15,000원",c:"한식",s:[{t:"review",h:"mukdduru_matdduru",u:"https://www.instagram.com/p/DFrN7uFyGlu/",d:"2025-02-04",x:"수육·고등어 9첩 반상, 혼밥도 부담 없이 가능하다는 후기"}]},
- {n:"킷사핫피엔도",a:"tapdong",loc:"제주시 전농로 48-1",m:"오므라이스 등 일식",c:"양식·기타",s:[{t:"review",h:"jejudo_everywhere",u:"https://www.instagram.com/p/DfT4SFel1C1/",d:"2026-11-03",x:"레트로 다방 분위기, 혼자 조용히 식사하기 좋다는 소개"}]},
+ {n:"킷사핫피엔도",a:"tapdong",loc:"제주시 전농로 48-1",m:"오므라이스 등 일식",c:"일식",s:[{t:"review",h:"jejudo_everywhere",u:"https://www.instagram.com/p/DfT4SFel1C1/",d:"2026-11-03",x:"레트로 다방 분위기, 혼자 조용히 식사하기 좋다는 소개"}]},
  {n:"비상식탁",a:"ora",loc:"도남동 (공항 근처)",m:"흑돼지 돈까스, 흑돼지 쌈밥",c:"흑돼지·고기",s:[{t:"review",h:"jeju_1min",u:"https://www.instagram.com/p/CpOiPWEMTbw/",d:"2023-02-28",x:"혼자 가도 이상하지 않게 즐길 수 있는 혼밥 가능 식당으로 소개"}]},
  {n:"수니테이블",a:"hado",loc:"구좌읍 문주란로 33-1",m:"감자탕, 흑돼지볶음밥",c:"국물·해장국",s:[{t:"review",h:"p.ark_roro",u:"https://www.instagram.com/p/C7QrC3JS2zV/",d:"2024-05-21",x:"한 트레이에 나와 혼밥하기 좋다는 후기"}]},
  {n:"정육면체 제주점",a:"gujwa",m:"홍탁육면 등 면 요리",c:"면·분식",s:[{t:"review",h:"jeju_yeora",u:"https://www.instagram.com/p/DUCtHGsk_GS/",d:"2026-01-27",x:"모든 좌석이 바 형태라 혼자 가도 편하다는 소개"}]},
@@ -300,7 +301,7 @@ for(const [key,A] of Object.entries(AREAS)){const rs=D.filter(r=>r.a===key&&r.la
 for(const [k,v] of Object.entries(FIX)){if(AREAS[k]&&AREAS[k].x!==undefined){AREAS[k].x=v[0];AREAS[k].y=v[1];}}
 }
 computeAreas();
-const CATS=["전체","생선·해산물","흑돼지·고기","국물·해장국","면·분식","한식","양식·기타"];
+const CATS=["전체","생선·해산물","흑돼지·고기","국물·해장국","면·분식","한식","일식","중식","양식·기타"];
 const REG=["전체","제주시","서쪽","남쪽","동쪽","위치 확인 중"];
 const st={q:"",cat:"전체",reg:"전체",area:"",owner:false,ver:false};
 const $=id=>document.getElementById(id);
@@ -366,7 +367,7 @@ function drawMap(list){
   $("map").querySelectorAll(".pin").forEach(p=>{const go=()=>{const k=p.dataset.k;st.area=st.area===k?"":k;st.reg="전체";render();};p.onclick=go;p.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};});
 }
 function render(){
-  chips("regions",REG,"reg");chips("cats",CATS,"cat");
+  chips("regions",REG,"reg");chips("cats",CATS.filter(c=>c==="전체"||D.some(r=>r.c===c)),"cat");
   const list=filtered();
   const a=st.area?AREAS[st.area].n+" · ":"";
   $("count").innerHTML=`${esc(a)}${list.length}곳${st.area?' · <button class="btn" type="button" id="clr">지역 선택 풀기</button>':""}`;
@@ -398,18 +399,20 @@ function drawTrip(){
      ${(!sm&&r<10)?`<text class="lab" x="${x}" y="${t.n==="김녕"?y-R-8:y+R+18}" text-anchor="middle" style="fill:light-dark(#22323a,#d6e2e5)">${esc(t.n)}</text>`:""}</g>`;}).join("");
   svg.innerHTML=`<defs><filter id="tsh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0b3b4a" flood-opacity=".25"/></filter></defs>
    <g filter="url(#tsh)"><path d="${LAND}" class="land"/><path d="${ISL}" class="land"/></g><path d="${LAND}" class="coast"/>${pins}`;
-  svg.querySelectorAll(".tpin").forEach(p=>{const go=()=>{tsel=+p.dataset.r;drawTrip();renderTripList();const c=document.getElementById("t"+tsel);if(c)c.scrollIntoView({behavior:"smooth",block:"center"});};p.onclick=go;p.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};});
+  svg.querySelectorAll(".tpin").forEach(p=>{const go=()=>{const r=+p.dataset.r;tsel=tsel===r?-1:r;drawTrip();renderTripList();const c=$("tcount");if(tsel>=0&&c&&c.getBoundingClientRect().top>innerHeight)c.scrollIntoView({block:"start"});};p.onclick=go;p.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};});
 }
 function renderTripList(){
   const max=TRANK.length?TRANK[0].c:1;
-  $("tlist").innerHTML=TRANK.length?TRANK.map((t,r)=>{const q=encodeURIComponent("제주 "+t.n.split("·")[0]);const by=Object.entries(t.by).sort((a,b)=>b[1]-a[1]).map(([s,c])=>`${SRC[s]||s} ${c}`).join(", ");
+  $("tcount").innerHTML=tsel>=0&&TRANK[tsel]?`${esc(TRANK[tsel].n)}만 보는 중 <button class="btn" type="button" id="tclr">전체 보기</button>`:`${TRANK.length}곳`;
+  if($("tclr"))$("tclr").onclick=()=>{tsel=-1;drawTrip();renderTripList();};
+  $("tlist").innerHTML=TRANK.length?TRANK.map((t,r)=>tsel>=0&&r!==tsel?"":(()=>{const q=encodeURIComponent("제주 "+t.n.split("·")[0]);const by=Object.entries(t.by).sort((a,b)=>b[1]-a[1]).map(([s,c])=>`${SRC[s]||s} ${c}`).join(", ");
    return `<article class="card tcard${tsel===r?" on":""}" id="t${r}">
     <div class="row"><span class="rank">${r+1}</span><div><h3 class="name">${esc(t.n)}</h3><div class="where">${esc(t.w)}</div></div></div>
     <div class="mbar" aria-hidden="true"><i style="width:${Math.round(t.c/max*100)}%"></i></div><div class="mnum">언급된 글 ${t.c}개 (${esc(by)})</div>
     ${t.say?`<p class="say">${esc(t.say)}</p>`:""}
     ${(()=>{const L=((TD.links||{})[t.i]||[]).slice(0,4);return L.length?`<ul class="srcs">${L.map(e=>`<li><a href="${esc(e.u)}" target="_blank" rel="noopener">${e.h?`@${esc(e.h.slice(0,2))}<span class="blur">${esc(e.h.slice(2))}</span>`:"게시물"}</a> <span class="date">${SRC[e.s]||e.s} ${e.d.slice(5).replace("-","/")}</span></li>`).join("")}</ul>`:"";})()}
     <div class="links"><a href="https://map.kakao.com/?q=${q}" target="_blank" rel="noopener">카카오맵</a></div>
-  </article>`;}).join(""):`<div class="empty">이 기간에 모인 글이 아직 없어요.</div>`;
+  </article>`;})()).join(""):`<div class="empty">이 기간에 모인 글이 아직 없어요.</div>`;
 }
 function renderTrip(){
   if(!TD) return; tsel=-1; const k=tcompute();
@@ -427,11 +430,17 @@ render();drawTrip();
 {
 const track=$("cartrack"),car=$("car"),bar=$("carbar"),tabs=[$("tab0"),$("tab1")];let cur=0,auto=!matchMedia("(prefers-reduced-motion: reduce)").matches,t0=Date.now();const DUR=5000;
 function sync(){tabs.forEach((b,i)=>b.setAttribute("aria-selected",i===cur));$("foodlist").hidden=cur!==0;$("triplist").hidden=cur!==1;$("reportsec").hidden=cur!==0;$("foot-food").hidden=cur!==0;$("foot-trip").hidden=cur!==1;}
-function go(i,smooth=true){cur=i;track.scrollTo({left:i*track.clientWidth,behavior:smooth?"smooth":"auto"});sync();t0=Date.now();}
+let anim=false;
+function go(i,smooth=true){cur=i;sync();t0=Date.now();const to=i*track.clientWidth,from=track.scrollLeft;
+  if(!smooth||Math.abs(to-from)<2){track.scrollLeft=to;return;}
+  anim=true;track.style.scrollSnapType="none";const st=performance.now(),D=450;
+  const fin=()=>{track.scrollLeft=to;track.style.scrollSnapType="";anim=false;};
+  const step=now=>{const k=Math.min(1,(now-st)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;track.scrollLeft=from+(to-from)*e;if(k<1&&anim)requestAnimationFrame(step);else fin();};
+  requestAnimationFrame(step);setTimeout(()=>{if(anim)fin();},D+300);}
 function stop(){if(!auto)return;auto=false;car.classList.add("still");}
 tabs.forEach((b,i)=>b.onclick=()=>{stop();go(i);});
 
-let st;track.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur){cur=i;sync();t0=Date.now();}},80);},{passive:true});
+let st;track.addEventListener("scroll",()=>{if(anim)return;clearTimeout(st);st=setTimeout(()=>{if(anim)return;const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur){cur=i;sync();t0=Date.now();}},80);},{passive:true});
 ["pointerdown","wheel","touchstart","keydown"].forEach(e=>car.addEventListener(e,stop,{passive:true}));
 addEventListener("scroll",()=>{if(scrollY>120)stop();},{passive:true});
 tabs[0].parentElement.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const i=(cur+1)%2;go(i);tabs[i].focus();}});
