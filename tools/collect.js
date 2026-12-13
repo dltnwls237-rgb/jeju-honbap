@@ -58,7 +58,7 @@ window.JT = (() => {
     [...posts].sort((a, b) => String(b.t).localeCompare(String(a.t))).forEach(p => {
       const t = Date.parse(p.t); if (!t) return; const day = new Date(t + 9 * 3600e3).toISOString().slice(0, 10);
       tot[day] = tot[day] || [0, 0]; tot[day][0]++; if (AD.test(p.x)) return; tot[day][1]++;
-      places.forEach((pl, i) => { if (new RegExp(pl.re).test(p.x)) { out[day] = out[day] || {}; out[day][i] = (out[day][i] || 0) + 1; (links[i] = links[i] || []).push({ s: src, u: p.u, h: p.h, d: day }); } });
+      const xs = p.x.replace(/\s+/g, ''); places.forEach((pl, i) => { const r = new RegExp(pl.re); if (r.test(p.x) || r.test(xs)) { out[day] = out[day] || {}; out[day][i] = (out[day][i] || 0) + 1; (links[i] = links[i] || []).push({ s: src, u: p.u, h: p.h, d: day }); } });
     });
     return { out, tot, links };
   }
