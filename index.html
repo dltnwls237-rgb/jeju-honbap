@@ -182,31 +182,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .car-track>.top>.wrap>.fig{grid-column:2;grid-row:1/span 8;border-radius:20px;align-self:start}
 .car-track>.top h1{font-size:clamp(34px,3.6vw,48px)}
 }
-
-.kw{margin:0 0 40px}
-.kw h2,.tlh{font-size:clamp(22px,3vw,28px);line-height:1.2;margin:0 0 6px;color:var(--navy)}
-.tlh{margin-top:8px}
-.kwsub{color:var(--mute);font-size:14px;margin:0 0 14px}
-.kwgrid{display:grid;gap:16px}
-@media(min-width:900px){.kwgrid{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);align-items:start}.kwside{max-height:560px;overflow:auto}}
-.kwfig{border-radius:20px;background:var(--seamap)}
-.kwside{list-style:none;margin:0;padding:6px;background:#fff;border:1px solid var(--line);border-radius:20px}
-.kwside li+li{border-top:1px solid var(--line)}
-.kwbtn{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:baseline;width:100%;padding:12px 12px;cursor:pointer;border-radius:12px;font-size:16px;color:var(--navy)}
-.kwbtn:hover{background:#FBF6EA}.kwbtn:focus-visible{outline:3px solid var(--yel);outline-offset:-3px}
-.kwbtn .r{width:22px;font-weight:700;color:var(--mute);font-size:14px}
-.kwbtn .k{font-weight:700;flex:1}.kwbtn .n{color:var(--mute);font-size:14px}
-.kwbtn[aria-expanded=true]{background:var(--yel)}
-.kwposts{list-style:none;margin:0;padding:4px 12px 12px 44px}
-.kwposts li{padding:8px 0;border-top:1px dashed var(--line);font-size:14px}
-.kwposts li:first-child{border-top:0}
-.kwposts a{color:var(--navy);text-decoration:none;display:block}
-.kwposts a:hover .tx{text-decoration:underline}
-.kwposts .tx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;line-height:1.5}
-.kwposts .meta{color:var(--mute);font-size:12px;margin-top:2px}
-.kpin{cursor:pointer}.kpin circle{fill:var(--navy);stroke:#fff;stroke-width:3}.kpin text{font:700 14px Pretendard,"Noto Sans KR",sans-serif;fill:#fff;text-anchor:middle;pointer-events:none}
-.kpin.on circle{fill:var(--yel);stroke:var(--navy)}.kpin.on text{fill:var(--navy)}
-.kpin text.lab{fill:var(--navy);font:600 14px Pretendard,"Noto Sans KR",sans-serif;stroke:#fff;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -250,15 +225,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 
 <section class="band" id="triplist" hidden><div class="wrap">
-  <section class="kw" id="kwsec" hidden aria-labelledby="kwh">
-    <h2 id="kwh">많이 언급된 키워드 20</h2>
-    <p class="kwsub" id="kwsub"></p>
-    <div class="kwgrid">
-      <div class="fig kwfig"><svg id="kmap" viewBox="0 0 1000 620" role="img" aria-label="많이 언급된 키워드 중 장소의 위치"></svg></div>
-      <ol class="kwside" id="kwlist"></ol>
-    </div>
-  </section>
-  <h2 class="tlh">장소별로 보기</h2>
   <p class="count" id="tcount"></p>
   <div class="grid" id="tlist"></div>
   
@@ -451,26 +417,6 @@ function renderTripList(){
     <div class="links"><a href="https://map.kakao.com/?q=${q}" target="_blank" rel="noopener">카카오맵</a></div>
   </article>`;})()).join(""):`<div class="empty">이 기간에 모인 글이 아직 없어요.</div>`;
 }
-
-let KSEL=-1;
-function drawKw(){
-  const K=TD&&TD.kw;const svg=$("kmap");if(!K||!svg||!LAND)return;const sm=svg.clientWidth<600,Z=sm?2:1;
-  const pins=K.items.map((t,r)=>({t,r})).filter(o=>o.t.lat).reverse().map(({t,r})=>{const {x,y}=tproj(t);const on=KSEL===r;const R=(on?16:12)*Z;
-    return `<g class="kpin${on?" on":""}" data-r="${r}" tabindex="0" role="button" aria-label="${r+1}위 ${esc(t.k)}"><circle cx="${x}" cy="${y}" r="${R}"/><text x="${x}" y="${y+5*Z}" style="font-size:${13*Z}px">${r+1}</text>${(!sm&&(on||r<14))?`<text class="lab" x="${x}" y="${y+R+17}">${esc(t.k)}</text>`:""}</g>`;}).join("");
-  svg.innerHTML=`<g><path d="${LAND}" class="land"/><path d="${ISL}" class="land"/></g><path d="${LAND}" class="coast"/>${pins}`;
-  svg.querySelectorAll(".kpin").forEach(p=>{const go=()=>{kOpen(+p.dataset.r,true);};p.onclick=go;p.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};});
-}
-function kOpen(r,fromMap){KSEL=KSEL===r?-1:r;renderKwList();drawKw();if(KSEL>=0&&fromMap){const b=$("kb"+r);if(b){b.scrollIntoView({block:"nearest",behavior:"smooth"});}}}
-function renderKwList(){
-  const K=TD.kw;
-  $("kwlist").innerHTML=K.items.map((t,r)=>{const on=KSEL===r;
-    return `<li><button class="kwbtn" id="kb${r}" type="button" aria-expanded="${on}" aria-controls="kp${r}" data-r="${r}"><span class="r">${r+1}</span><span class="k">${esc(t.k)}</span><span class="n">(${t.n.toLocaleString()})</span></button>
-    ${on?`<ul class="kwposts" id="kp${r}">${t.p.map(e=>`<li><a href="${esc(e.u)}" target="_blank" rel="noopener"><span class="tx">${esc(e.x)}</span><div class="meta">${SRC[e.s]||e.s} · ${e.h?`@${esc(e.h.slice(0,2))}<span class="blur">${esc(e.h.slice(2))}</span>`:"게시물"} · ${e.d.slice(5).replace("-","/")}</div></a></li>`).join("")}</ul>`:""}</li>`;}).join("");
-  $("kwlist").querySelectorAll(".kwbtn").forEach(b=>b.onclick=()=>kOpen(+b.dataset.r,false));
-}
-function renderKw(){const K=TD&&TD.kw;if(!K||!K.items||!K.items.length)return;$("kwsec").hidden=false;
-  $("kwsub").textContent=`${K.from.slice(5).replace("-","/")}~${K.to.slice(5).replace("-","/")} ${(K.src||[]).map(x=>SRC[x]||x).join(", ")} 글 ${K.n.toLocaleString()}개에서 많이 나온 장소와 말이에요. 괄호 안은 그 말이 나온 글 수예요. 누르면 글 앞부분과 링크가 보여요.`;
-  renderKwList();drawKw();}
 function renderTrip(){
   if(!TD) return; tsel=-1; const k=tcompute();
   $("twin").innerHTML=[10,20,30].map(n=>`<button type="button" data-n="${n}" aria-pressed="${twin===n}">최근 ${n}일</button>`).join("");
@@ -480,13 +426,13 @@ function renderTrip(){
   
   drawTrip(); renderTripList();
 }
-fetch("/data/trip.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{TD=d;renderTrip();renderKw();}).catch(()=>{$("tlist").innerHTML=`<div class="empty">여행지 자료를 불러오지 못했어요. 잠시 뒤 다시 열어주세요.</div>`;});
+fetch("/data/trip.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{TD=d;renderTrip();}).catch(()=>{$("tlist").innerHTML=`<div class="empty">여행지 자료를 불러오지 못했어요. 잠시 뒤 다시 열어주세요.</div>`;});
 
 render();drawTrip();
 
 {
 const track=$("cartrack"),car=$("car"),bar=$("carbar"),tabs=[$("tab0"),$("tab1")];let cur=0,auto=!matchMedia("(prefers-reduced-motion: reduce)").matches,t0=Date.now();const DUR=5000;
-function sync(){tabs.forEach((b,i)=>b.setAttribute("aria-selected",i===cur));$("foodlist").hidden=cur!==0;$("triplist").hidden=cur!==1;$("reportsec").hidden=cur!==0;$("foot-food").hidden=cur!==0;$("foot-trip").hidden=cur!==1;if(cur===1&&typeof drawKw==="function")drawKw();}
+function sync(){tabs.forEach((b,i)=>b.setAttribute("aria-selected",i===cur));$("foodlist").hidden=cur!==0;$("triplist").hidden=cur!==1;$("reportsec").hidden=cur!==0;$("foot-food").hidden=cur!==0;$("foot-trip").hidden=cur!==1;}
 let anim=false;
 function go(i,smooth=true){cur=i;sync();t0=Date.now();const to=i*track.clientWidth,from=track.scrollLeft;
   if(!smooth||Math.abs(to-from)<2){track.scrollLeft=to;return;}
