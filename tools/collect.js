@@ -16,9 +16,8 @@ window.JT = (() => {
     }).filter(Boolean),
     tiktok: () => [...document.querySelectorAll('a[href*="/video/"]')].map(a => {
       const id = (a.href.match(/\/video\/(\d+)/) || [])[1]; if (!id) return null;
-      const sec = Number(BigInt(id) >> 32n); const box = a.closest('[class*="DivItemContainer"],[data-e2e="search_video-item"],div') || a;
-      const cap = (box.parentElement?.innerText || a.innerText || '').replace(/\s+/g, ' ').slice(0, 600);
-      return { id: 'tt' + id, t: new Date(sec * 1000).toISOString(), x: cap };
+      const sec = Number(BigInt(id) >> 32n); let box = a; for (let k = 0; k < 4 && box.parentElement; k++) box = box.parentElement;
+      return { id: 'tt' + id, t: new Date(sec * 1000).toISOString(), x: (box.innerText || '').replace(/\s+/g, ' ').slice(0, 600) };
     }).filter(Boolean),
   };
   async function scroll(site, { hours = 36, max = 1500, wait = 1100 } = {}) {
@@ -32,12 +31,26 @@ window.JT = (() => {
     }
     return Object.values(posts);
   }
-  async function insta(tag, { hours = 36 } = {}) {
-    // 로그인된 인스타 웹에서 해시태그 최근 글을 가져온다 (www.instagram.com 페이지에서 실행)
-    const r = await fetch(`/api/v1/tags/web_info/?tag_name=${encodeURIComponent(tag)}`, { headers: { 'x-ig-app-id': '936619743392459' }, credentials: 'include' });
-    const j = await r.json(); const out = []; const cut = Date.now() - hours * 3600e3;
-    const walk = o => { if (!o || typeof o !== 'object') return; if (o.taken_at && (o.code || o.pk)) { const t = o.taken_at * 1000; if (t >= cut) out.push({ id: 'ig' + (o.code || o.pk), t: new Date(t).toISOString(), x: (o.caption?.text || '').replace(/\s+/g, ' ').slice(0, 900) }); return; } Object.values(o).forEach(walk); };
-    walk(j); const m = {}; out.forEach(p => m[p.id] = p); return Object.values(m);
+  async function insta({ hours = 36, max = 120 } = {}) {
+    // 인스타 키워드 검색 화면(예: /explore/search/keyword/?q=%23제주여행)에서 실행. 화면의 게시물 링크를 모아 각 게시물 페이지에서 날짜·본문을 읽는다.
+    const codes = new Set(); let stale = 0;
+    for (let i = 0; i < 40 && codes.size < max; i++) {
+      const n0 = codes.size;
+      document.querySelectorAll('a[href*="/p/"],a[href*="/reel/"]').forEach(a => { const c = a.getAttribute('href').split('/').filter(Boolean).pop(); if (c) codes.add(c); });
+      window.scrollTo(0, document.body.scrollHeight); await sleep(1500); if (codes.size === n0 && ++stale > 4) break;
+    }
+    const cut = Date.now() - hours * 3600e3, out = [], ta = document.createElement('textarea');
+    for (const c of [...codes].slice(0, max)) {
+      try {
+        const t = await (await fetch('/p/' + c + '/')).text();
+        const m = t.match(/<meta property="og:description" content="([^"]*)"/); if (!m) continue;
+        ta.innerHTML = m[1]; const d = ta.value; const dm = d.match(/ - [^-]+ - ([A-Z][a-z]+ \d{1,2}, \d{4}):/);
+        if (!dm) continue; const day = Date.parse(dm[1] + ' 12:00 GMT+0900'); if (day < cut - 12 * 3600e3) continue;
+        out.push({ id: 'ig' + c, t: new Date(day).toISOString(), x: d.slice(0, 900) });
+      } catch (e) {}
+      await sleep(400);
+    }
+    return out;
   }
   function count(posts, places) {
     // 반환: {day: {placeIndex: n}}, tot: {day: [수집, 광고제외]}
